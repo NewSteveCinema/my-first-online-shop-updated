@@ -1,0 +1,374 @@
+<html> 
+<head> 
+    <title>Simple online shop</title> 
+    <style> 
+        body { 
+            margin: 0; 
+            font-family: Arial, Helvetica, sans-serif; 
+        } 
+        header{ 
+            background-color: skyblue; 
+            color: white; 
+            text-align: center; 
+            padding: 20px; 
+        } 
+        header button { 
+            background: white; 
+            color: black; 
+            border: none; 
+            padding: 8px 15px; 
+            margin: 0 5px; 
+            cursor: pointer; 
+            border-radius: 5px; 
+        } 
+        main{ 
+            padding: 20px; 
+            min-height: 300px; 
+        } 
+        footer{ 
+            background-color: #333; 
+            color: white; 
+            text-align: center; 
+            padding: -1px; 
+            position: fixed; 
+            bottom: 0; 
+            width: 100%; 
+        } 
+        /* Cart styles */ 
+        .cart { 
+            position: fixed; 
+            top: 0; 
+            right: -300px; 
+            width: 300px; 
+            height: 100%; 
+            background: white; 
+            box-shadow: -2px 0 5px rgba(0,0,0,0.3); 
+            padding: 20px; 
+            transition: right 0.3s ease; 
+            z-index: 1000; 
+            overflow-y: auto; 
+        } 
+        .cart.open { right: 0; } 
+        .cart h2 { margin-top: 0; } 
+        .cart-item { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-bottom: 10px; 
+            border-bottom: 1px solid #ccc; 
+            padding-bottom: 5px; 
+        } 
+        .cart button { 
+            background: red; 
+            color: white; 
+            border: none; 
+            padding: 5px; 
+            cursor: pointer; 
+            border-radius: 3px; 
+        } 
+        .cart-toggle { 
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            background: orange; 
+            border: none; 
+            padding: 8px 12px; 
+            cursor: pointer; 
+            border-radius: 5px; 
+            z-index: 1100; 
+        } 
+        .product { 
+            border: 1px solid #ddd; 
+            padding: 15px; 
+            margin-top: 20px; 
+            max-width: 300px; 
+            text-align: center; 
+            border-radius: 5px; 
+        } 
+        .product img { 
+            width: 100%; 
+            border-radius: 5px; 
+        } 
+        .product button { 
+            margin-top: 10px; 
+            padding: 8px 12px; 
+            border: none; 
+            cursor: pointer; 
+            border-radius: 5px; 
+        } 
+        .add-btn { background: green; color: white; } 
+        .buy-btn { background: blue; color: white; } 
+    </style> 
+</head> 
+<body> 
+    <header> 
+        <h1>My Simple Online Shopping</h1> 
+        <button>Home</button> 
+        <a href="aboutus.html"
+        target="_blank"><button>About us</button> </a>
+        <a href="mailto:steve.jayson.sj@gmai.com"><button>Email us</button></a>
+    </header> 
+    <main> 
+        <center> 
+            <p>Welcome to my Online Shopping!</p> 
+            <!-- Product Container --> 
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: stretch;"> 
+                <!-- Product Container --> 
+                <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: stretch;"> 
+                    <!-- Product 1 --> 
+                    <div class="product" style="display: flex; flex-direction: column; justify-content: space-between; height: 350px;"> 
+                        <div> 
+                            <img src="1.jpg" alt="iPhone 13" style="height:200px; object-fit: contain;"> 
+                            <h3>iPhone 13</h3> 
+                            <p>₱26,000</p> 
+                        </div> 
+                        <div> 
+                            <button class="add-btn" onclick="addToCart('iPhone 13', 26000)">Add to Cart</button> 
+                            <button class="buy-btn" onclick="buyNow('iPhone 13', 26000)">Buy Now</button> 
+                        </div> 
+                    </div> 
+                    <!-- Product 2 --> 
+                    <div class="product" style="display: flex; flex-direction: column; justify-content: space-between; height: 350px;"> 
+                        <div> 
+                            <img src="2.jpg" alt="Samsung Galaxy S21" style="height:200px; object-fit: contain;"> 
+                            <h3>Samsung Galaxy S21</h3> 
+                            <p>₱20,000</p> 
+                        </div> 
+                        <div> 
+                            <button class="add-btn" onclick="addToCart('Samsung Galaxy S21', 20000)">Add to Cart</button> 
+                            <button class="buy-btn" onclick="buyNow('Samsung Galaxy S21', 20000)">Buy Now</button> 
+                        </div> 
+                    </div> 
+                    <!-- Product 3 --> 
+                    <div class="product" style="display: flex; flex-direction: column; justify-content: space-between; height: 350px;"> 
+                        <div> 
+                            <img src="3.jpg" alt="Google Pixel 6" style="height:200px; object-fit: contain;"> 
+                            <h3>Google Pixel 6</h3> 
+                            <p>₱17,000</p> 
+                        </div> 
+                        <div> 
+                            <button class="add-btn" onclick="addToCart('Google Pixel 6', 17000)">Add to Cart</button> 
+                            <button class="buy-btn" onclick="buyNow('Google Pixel 6', 17000)">Buy Now</button> 
+                        </div> 
+                    </div> 
+                    <!-- Product 4 --> 
+                    <div class="product" style="display: flex; flex-direction: column; justify-content: space-between; height: 350px;"> 
+                        <div> 
+                            <img src="4.jpg" alt="OnePlus 9" style="height:200px; object-fit: contain;"> 
+                            <h3>OnePlus 9</h3> 
+                            <p>₱12,000</p> 
+                        </div> 
+                        <div> 
+                            <button class="add-btn" onclick="addToCart('OnePlus 9', 12000)">Add to Cart</button> 
+                            <button class="buy-btn" onclick="buyNow('OnePlus 9', 12000)">Buy Now</button> 
+                        </div> 
+                    </div> 
+                    <!-- Product 5 --> 
+                    <div class="product" style="display: flex; flex-direction: column; justify-content: space-between; height: 350px;"> 
+                        <div> 
+                            <img src="5.png" alt="Xiaomi Mi 11" style="height:200px; object-fit: contain;"> 
+                            <h3>Xiaomi Mi 11</h3> 
+                            <p>₱18,000</p> 
+                        </div> 
+                        <div> 
+                            <button class="add-btn" onclick="addToCart('Xiaomi Mi 11', 18000)">Add to Cart</button> 
+                            <button class="buy-btn" onclick="buyNow('Xiaomi Mi 11', 18000)">Buy Now</button> 
+                        </div> 
+                    </div> 
+                    <!-- Product 6 --> 
+                    <div class="product" style="display: flex; flex-direction: column; justify-content: space-between; height: 350px;"> 
+                        <div> 
+                            <img src="6.png" alt="Sony Xperia 5" style="height:200px; object-fit: contain;"> 
+                            <h3>Sony Xperia 5</h3> 
+                            <p>₱11,000</p> 
+                        </div> 
+                        <div> 
+                            <button class="add-btn" onclick="addToCart('Sony Xperia 5', 11000)">Add to Cart</button> 
+                            <button class="buy-btn" onclick="buyNow('Sony Xperia 5', 11000)">Buy Now</button> 
+                        </div> 
+                    </div> 
+                    <!-- Product 7 --> 
+                    <div class="product" style="display: flex; flex-direction: column; justify-content: space-between; height: 350px;"> 
+                        <div> 
+                            <img src="7.jpg" alt="Huawei P50 Pro" style="height:200px; object-fit: contain;"> 
+                            <h3>Huawei P50 Pro</h3> 
+                            <p>₱15,000</p> 
+                        </div> 
+                        <div> 
+                            <button class="add-btn" onclick="addToCart('Huawei P50 Pro', 15000)">Add to Cart</button> 
+                            <button class="buy-btn" onclick="buyNow('Huawei P50 Pro', 15000)">Buy Now</button> 
+                        </div> 
+                    </div> 
+                    <!-- Product 8 --> 
+                    <div class="product" style="display: flex; flex-direction: column; justify-content: space-between; height: 180px;"> 
+                        <div> 
+                            <img src="8.png" alt="Oppo Find X3" style="height: 180px; object-fit: contain;"> 
+                            <h3>Oppo Find X3</h3> 
+                            <p>₱11,744.00</p> 
+                        </div> 
+                        <div> 
+                            <button class="add-btn" onclick="addToCart('Oppo Find X3', 11744)">Add to Cart</button> 
+                            <button class="buy-btn" onclick="buyNow('Oppo Find X3', 11744)">Buy Now</button> 
+                        </div> 
+                    </div> 
+                    <!-- Product 9 --> 
+                    <div class="product" style="display: flex; flex-direction: column; justify-content: space-between; height: 180px;"> 
+                        <div> 
+                            <img src="9.jpg" alt="Motorola Edge 20" style="height:180px; object-fit: contain;"> 
+                            <h3>Motorola Edge 20</h3> 
+                            <p>₱12,785.49</p> 
+                        </div> 
+                        <div> 
+                            <button class="add-btn" onclick="addToCart('Motorola Edge 20',12785.49)">Add to Cart</button> 
+                            <button class="buy-btn" onclick="buyNow('Motorola Edge 20', 12785.49)">Buy Now</button> 
+                        </div> 
+                    </div> 
+                    <!-- Product 10 --> 
+                    <div class="product" style="display: flex; flex-direction: column; justify-content: space-between; height: 180px;"> 
+                        <div> 
+                            <img src="10.jpg" alt="Realme GT 7T" style="height:180px; object-fit: contain;"> 
+                            <h3>Realme GT 7T</h3> 
+                            <p>₱31,299.00</p> 
+                        </div> 
+                        <div> 
+                            <button class="add-btn" onclick="addToCart('Realme GT', 31299.00)">Add to Cart</button> 
+                            <button class="buy-btn" onclick="buyNow('Realme GT', 31299.00)">Buy Now</button> 
+                        </div> 
+                    </div> 
+                    <!-- Product 11 --> 
+                    <div class="product" style="display: flex; flex-direction: column; justify-content: space-between; height: 180px;"> 
+                        <div> 
+                            <img src="11.png" alt="Asus ROG Phone 5" style="height:180px; object-fit: contain;"> 
+                            <h3>Asus ROG Phone 5</h3> 
+                            <p>₱39,950.00</p> 
+                        </div> 
+                        <div> 
+                            <button class="add-btn" onclick="addToCart('Asus ROG Phone 5', 39950.00)">Add to Cart</button> 
+                            <button class="buy-btn" onclick="buyNow('Asus ROG Phone 5', 39950.00)">Buy Now</button> 
+                        </div> 
+                    </div> 
+                    <!-- Product 12 --> 
+                    <div class="product" style="display: flex; flex-direction: column; justify-content: space-between; height: 180px;"> 
+                        <div> 
+                            <img src="12.png" alt="Nokia XR20 5G" style="height:180px; object-fit: contain;"> 
+                            <h3>Nokia XR20 5G</h3> 
+                            <p>₱13,999.00</p> 
+                        </div> 
+                        <div> 
+                            <button class="add-btn" onclick="addToCart('Nokia XR20', 13999.00)">Add to Cart</button> 
+                            <button class="buy-btn" onclick="buyNow('Nokia XR20', 13999.00)">Buy Now</button> 
+                        </div> 
+                    </div> 
+                    <!-- Product 13 --> 
+                    <div class="product" style="display: flex; flex-direction: column; justify-content: space-between; height: 180px;"> 
+                        <div> 
+                            <img src="13.png" alt="Vivo X70 Pro" style="height:180px; object-fit: contain;"> 
+                            <h3>Vivo X70 Pro</h3> 
+                            <p>₱45,553.39</p> 
+                        </div> 
+                        <div> 
+                            <button class="add-btn" onclick="addToCart('Vivo X70 Pro', 45553.39)">Add to Cart</button> 
+                            <button class="buy-btn" onclick="buyNow('Vivo X70 Pro', 45553.39)">Buy Now</button> 
+                        </div> 
+                    </div> 
+                    <!-- Product 14 --> 
+                    <div class="product" style="display: flex; flex-direction: column; justify-content: space-between; height: 180px;"> 
+                        <div> 
+                            <img src="14.jpg" alt="LG Velvet G9 5G" style="height:180px; object-fit: contain;"> 
+                            <h3>LG Velvet G9 5G</h3> 
+                            <p>₱9,078.00</p> 
+                        </div> 
+                        <div> 
+                            <button class="add-btn" onclick="addToCart('LG Velvet', 9078.00)">Add to Cart</button> 
+                            <button class="buy-btn" onclick="buyNow('LG Velvet', 9078.00)">Buy Now</button> 
+                        </div> 
+                    </div> 
+                    <!-- Product 15 --> 
+                    <div class="product" style="display: flex; flex-direction: column; justify-content: space-between; height: 350px;"> 
+                        <div> 
+                            <img src="15.jpg" alt="ZTE Axon 30 5G" style="height:180px; object-fit: contain;"> 
+                            <h3>ZTE Axon 30 5G</h3> 
+                            <p>₱4,499.00</p> 
+                        </div> 
+                        <div> 
+                            <button class="add-btn" onclick="addToCart('ZTE Axon 30', 4499.00)">Add to Cart</button> 
+                            <button class="buy-btn" onclick="buyNow('ZTE Axon 30', 4499.00)">Buy Now</button> 
+                        <div class="product" style="display: flex; flex-direction: column; justify-content: space-between; height: 0px;"> 
+                        <div> 
+                        </div> 
+                    </div> 
+                </div>
+
+         
+            <!-- Cart Panel --> 
+            <div class="cart" id="cart"> 
+                <h2>Your Cart</h2> 
+                <div id="cart-items"></div> 
+                <h3>Total: ₱<span id="cart-total">0</span></h3> 
+                <button onclick="clearCart()">Clear Cart</button> 
+                <button style="background: blue; color: white; margin-top: 10px; padding: 8px 12px; border: none; border-radius: 5px; cursor: pointer;" onclick="buyCartItems()">Buy All</button> 
+            </div> 
+            <script> 
+                function buyCartItems() { 
+                    if (cart.length === 0) { 
+                        alert("Your cart is empty!"); 
+                        return; 
+                    } 
+                    alert("You have purchased " + cart.length + " item(s) for ₱" + total); 
+                    clearCart(); 
+                } 
+            </script> 
+        </center> 
+    </main> 
+    <footer> 
+        <p>&copy; 2025-2026 My Website</p> 
+    </footer> 
+    <!-- Cart Button --> 
+    <button class="cart-toggle" onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</button> 
+    <!-- Cart Panel --> 
+    <div class="cart" id="cart"> 
+        <h2>Your Cart</h2> 
+        <div id="cart-items"></div> 
+        <h3>Total: ₱<span id="cart-total">0</span></h3> 
+        <button onclick="clearCart()">Clear Cart</button> 
+    </div> 
+    <script> 
+        let cart = []; 
+        let total = 0; 
+        function toggleCart() { 
+            document.getElementById("cart").classList.toggle("open"); 
+        } 
+        function addToCart(name, price) { 
+            cart.push({ name, price }); 
+            total += price; 
+            updateCartDisplay(); 
+        } 
+        function updateCartDisplay() { 
+            const cartItems = document.getElementById("cart-items"); 
+            const cartTotal = document.getElementById("cart-total"); 
+            const cartCount = document.getElementById("cart-count"); 
+            cartItems.innerHTML = ""; 
+            cart.forEach((item, index) => { 
+                const div = document.createElement("div"); 
+                div.className = "cart-item"; 
+                div.innerHTML = `${item.name} - ₱${item.price} <button onclick="removeFromCart(${index})">X</button>`; 
+                cartItems.appendChild(div); 
+            }); 
+            cartTotal.textContent = total; 
+            cartCount.textContent = cart.length; 
+        } 
+        function removeFromCart(index) { 
+            total -= cart[index].price; 
+            cart.splice(index, 1); 
+            updateCartDisplay(); 
+        } 
+        function clearCart() { 
+            cart = []; 
+            total = 0; 
+            updateCartDisplay(); 
+        } 
+        function buyNow(name, price) { 
+            alert("Purchased!"); 
+        } 
+    </script> 
+</body> 
+</html>
